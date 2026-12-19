@@ -1,30 +1,33 @@
-# React + TypeScript + Vite
+# Shams Alreda storefront
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Front end for مؤسسة شمس الرضا التجارية (Shams Alreda Trading), built with React 18, TypeScript and Vite.
 
-Currently, two official plugins are available:
+The public side is the company site: home, services, about, contact and the product catalogue. The customer side adds sign-in, a cart and an order history.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack
 
-## Expanding the ESLint configuration
+- **React Router** for the public and account routes (`src/routes`)
+- **Zustand** for cart and auth state
+- **react-hook-form** with **yup** for form validation
+- **i18next** with Arabic and English, including the language switcher in the navbar
+- **Tailwind CSS** for layout, **framer-motion** for transitions
+- **axios** against the API base URL in `src/config`
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+## Running it
 
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+cp .env.example .env
+npm install
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+`BUILD_PATH` in `.env` sets the build output directory.
+
+```bash
+npm run build
+npm run lint
+```
+
+## Status
+
+Front end only. It expects the API to run separately, so the product and order screens need a backend to be useful.
